@@ -18,7 +18,7 @@ class DashboardController extends Controller
 {
     public function index(Request $request): Response
     {
-        $table_prefix = env('DB_PREFIX', 'ak_');
+        $table_prefix = config(sprintf('database.connections.%s.prefix', config('database.default')));
 
         $accounts = Account::enabled()
             ->selectRaw("
@@ -74,7 +74,8 @@ class DashboardController extends Controller
     private function loadTopExpenseCategories(Request $request): array
     {
         // TODO: cache
-        $table_prefix = env('DB_PREFIX', 'ak_');
+        $table_prefix = config(sprintf('database.connections.%s.prefix', config('database.default')));
+
         return Payment::query()
             ->join("categories", "categories.id", '=', "payments.category_id")
             ->selectRaw("
@@ -97,7 +98,8 @@ class DashboardController extends Controller
     private function loadTopIncomeCategories(Request $request): array
     {
         // TODO: cache
-        $table_prefix = env('DB_PREFIX', 'ak_');
+        $table_prefix = config(sprintf('database.connections.%s.prefix', config('database.default')));
+
         return Revenue::query()
             ->join("categories", "categories.id", '=', "revenues.category_id")
             ->selectRaw("
