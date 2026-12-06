@@ -53,34 +53,40 @@ test('Recurring trait can create and update recurring through Payable', function
 
 test('skipNext correctly advances date for different frequencies', function () {
     $company = Company::factory()->create();
+    session(['company_id' => $company->id]);
 
     // Daily
     $p1 = Payable::factory()->state(['company_id' => $company->id, 'due_at' => '2025-01-01'])->create();
     $p1->recurring()->create(['company_id' => $company->id, 'frequency' => 'daily', 'interval' => 1, 'started_at' => '2025-01-01']);
+    $p1->refresh();
     $p1->skipNext();
     $this->assertEquals('2025-01-02', $p1->due_at->format('Y-m-d'));
 
     // Weekly
     $p2 = Payable::factory()->state(['company_id' => $company->id, 'due_at' => '2025-01-01'])->create();
     $p2->recurring()->create(['company_id' => $company->id, 'frequency' => 'weekly', 'interval' => 1, 'started_at' => '2025-01-01']);
+    $p2->refresh();
     $p2->skipNext();
     $this->assertEquals('2025-01-08', $p2->due_at->format('Y-m-d'));
 
     // Monthly
     $p3 = Payable::factory()->state(['company_id' => $company->id, 'due_at' => '2025-01-01'])->create();
     $p3->recurring()->create(['company_id' => $company->id, 'frequency' => 'monthly', 'interval' => 1, 'started_at' => '2025-01-01']);
+    $p3->refresh();
     $p3->skipNext();
     $this->assertEquals('2025-02-01', $p3->due_at->format('Y-m-d'));
 
     // Yearly
     $p4 = Payable::factory()->state(['company_id' => $company->id, 'due_at' => '2025-01-01'])->create();
     $p4->recurring()->create(['company_id' => $company->id, 'frequency' => 'yearly', 'interval' => 1, 'started_at' => '2025-01-01']);
+    $p4->refresh();
     $p4->skipNext();
     $this->assertEquals('2026-01-01', $p4->due_at->format('Y-m-d'));
 });
 
 test('Model scopeFilter and toArrayResponse work correctly', function () {
     $company = Company::factory()->create();
+    session(['company_id' => $company->id]);
     $payable = Payable::factory()->state([
         'company_id' => $company->id,
         'title'      => 'Test Title',

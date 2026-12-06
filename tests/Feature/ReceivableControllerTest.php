@@ -118,6 +118,7 @@ test('Receivable can be updated', function () {
     $account = Account::factory()->state(['company_id' => $company->id])->create();
     $category = Category::factory()->state(['company_id' => $company->id, 'type' => 'income'])->create();
     $customer = Customer::factory()->state(['company_id' => $company->id])->create();
+    $newCustomer = Customer::factory()->state(['company_id' => $company->id])->create();
     $receivable = Receivable::factory()->state([
         'company_id'  => $company->id,
         'account_id'  => $account->id,
@@ -139,14 +140,15 @@ test('Receivable can be updated', function () {
             'notes'               => "Updated notes",
             'recurring_frequency' => "no",
             'title'               => "Updated Receivable",
-            'customer_id'         => $customer->id,
+            'customer_id'         => $newCustomer->id,
         ]);
 
     $response->assertRedirect('/receivables');
     $this->assertDatabaseHas('receivables', [
-        'id'     => $receivable->id,
-        'title'  => 'Updated Receivable',
-        'amount' => 200.00
+        'id'          => $receivable->id,
+        'title'       => 'Updated Receivable',
+        'amount'      => 200.00,
+        'customer_id' => $newCustomer->id,
     ]);
 });
 

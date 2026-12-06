@@ -83,6 +83,7 @@ test('Payable can be updated', function () {
     $account = Account::factory()->state(['company_id' => $company->id])->create();
     $category = Category::factory()->state(['company_id' => $company->id, 'type' => 'expense'])->create();
     $vendor = Vendor::factory()->state(['company_id' => $company->id])->create();
+    $newVendor = Vendor::factory()->state(['company_id' => $company->id])->create();
     $payable = Payable::factory()->state([
         'company_id'  => $company->id,
         'account_id'  => $account->id,
@@ -104,14 +105,15 @@ test('Payable can be updated', function () {
             'notes'               => "Updated notes",
             'recurring_frequency' => "no",
             'title'               => "Updated title",
-            'vendor_id'           => $vendor->id,
+            'vendor_id'           => $newVendor->id,
         ]);
 
     $response->assertRedirect('/payables');
     $this->assertDatabaseHas('payables', [
-        'id'     => $payable->id,
-        'title'  => 'Updated title',
-        'amount' => 100.00
+        'id'        => $payable->id,
+        'title'     => 'Updated title',
+        'amount'    => 100.00,
+        'vendor_id' => $newVendor->id,
     ]);
 });
 

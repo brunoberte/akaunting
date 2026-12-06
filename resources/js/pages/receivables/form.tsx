@@ -207,10 +207,11 @@ export default function ReceivableForm({
                                         options={account_list}
                                         getOptionLabel={(option: IdNameCurrencyCodeSchema) => option.name}
                                         getOptionKey={(option: IdNameCurrencyCodeSchema) => option.id}
+                                        isOptionEqualToValue={(option, value) => option.id === value?.id}
                                         value={selectedAccount}
-                                        onChange={(event, newValue: IdNameCurrencyCodeSchema) => {
+                                        onChange={(event, newValue: IdNameCurrencyCodeSchema | null) => {
                                             setSelectedAccount(newValue);
-                                            setData('account_id', newValue?.id);
+                                            setData('account_id', newValue?.id ?? 0);
                                         }}
                                         renderInput={(params) => <TextField {...params} label={false} variant="standard" />}
                                     />
@@ -241,10 +242,11 @@ export default function ReceivableForm({
                                         options={customer_list}
                                         getOptionLabel={(option: IdNameSchema) => option.name}
                                         getOptionKey={(option: IdNameSchema) => option.id}
+                                        isOptionEqualToValue={(option, value) => option.id === value?.id}
                                         value={selectedCustomer}
-                                        onChange={(event, newValue: IdNameSchema) => {
+                                        onChange={(event, newValue: IdNameSchema | null) => {
                                             setSelectedCustomer(newValue);
-                                            setData('customer_id', newValue?.id);
+                                            setData('customer_id', newValue?.id ?? 0);
                                         }}
                                         renderInput={(params) => <TextField {...params} label={false} variant="standard" />}
                                     />
@@ -257,10 +259,11 @@ export default function ReceivableForm({
                                         options={category_list}
                                         getOptionLabel={(option: IdNameSchema) => option.name}
                                         getOptionKey={(option: IdNameSchema) => option.id}
+                                        isOptionEqualToValue={(option, value) => option.id === value?.id}
                                         value={selectedCategory}
-                                        onChange={(event, newValue: IdNameSchema) => {
+                                        onChange={(event, newValue: IdNameSchema | null) => {
                                             setSelectedCategory(newValue);
-                                            setData('category_id', newValue?.id);
+                                            setData('category_id', newValue?.id ?? 0);
                                         }}
                                         renderInput={(params) => <TextField {...params} label={false} variant="standard" />}
                                     />
