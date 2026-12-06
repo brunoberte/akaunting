@@ -26,6 +26,27 @@ Este documento descreve a estrutura geral do projeto e o papel de cada diretóri
 *   **`deploy.sh`**: Script utilizado para automatizar ou guiar processos de deploy do ambiente local/staging para a produção.
 *   **`.env.*` / `compose.*.yaml`**: Definições de ambiente e orquestração Docker.
 
+## 🐳 Execução de Comandos PHP e Testes via Docker
+
+Para executar comandos PHP, Artisan, Composer ou testes automatizados, utilize o container `workspace` via Docker Compose:
+
+*   **Iniciar containers de desenvolvimento**:
+    ```sh
+    docker compose -f compose.dev.yaml up -d
+    ```
+*   **Executar testes (Pest/PHPUnit)**:
+    ```sh
+    docker compose -f compose.dev.yaml exec -e APP_ENV=testing workspace vendor/bin/pest --configuration=phpunit.xml
+    ```
+*   **Executar comandos Artisan**:
+    ```sh
+    docker compose -f compose.dev.yaml exec workspace php artisan <comando>
+    ```
+*   **Executar Composer**:
+    ```sh
+    docker compose -f compose.dev.yaml exec workspace composer <comando>
+    ```
+
 ## 🧠 Área de Agentes (A ser preenchida)
 
 Esta seção deve ser atualizada à medida que novos módulos ou lógicas específicas de agentes forem implementados. Por exemplo, se a lógica principal dos agentes estiver em um namespace específico dentro de `app/`, ele deve ser detalhado aqui.
